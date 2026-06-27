@@ -1,0 +1,77 @@
+<div class="header-container">
+  <h1>Reportes Estadísticos</h1>
+</div>
+
+<div class="reportes-grid">
+  <div class="glass-card mat-elevation-z8 p-16">
+    <h2>Reporte General</h2>
+    <table mat-table [dataSource]="reporteGeneral" class="mat-table-transparent">
+      
+      <ng-container matColumnDef="estado">
+        <th mat-header-cell *matHeaderCellDef> Estado </th>
+        <td mat-cell *matCellDef="let element"> 
+          <strong>{{element.estado}}</strong>
+        </td>
+      </ng-container>
+
+      <ng-container matColumnDef="cantidad">
+        <th mat-header-cell *matHeaderCellDef> Cantidad </th>
+        <td mat-cell *matCellDef="let element"> {{element.cantidad}} </td>
+      </ng-container>
+
+      <ng-container matColumnDef="porcentaje">
+        <th mat-header-cell *matHeaderCellDef> % </th>
+        <td mat-cell *matCellDef="let element"> {{element.porcentaje | number:'1.0-2'}}% </td>
+      </ng-container>
+
+      <ng-container matColumnDef="visual">
+        <th mat-header-cell *matHeaderCellDef> Visual </th>
+        <td mat-cell *matCellDef="let element">
+          <div class="progress-bar-container" *ngIf="element.estado !== 'Total'">
+            <div class="progress-bar" 
+                 [style.width]="element.porcentaje + '%'"
+                 [ngClass]="{'bg-success': element.estado === 'Aprobado', 'bg-danger': element.estado === 'Reprobado'}">
+            </div>
+          </div>
+        </td>
+      </ng-container>
+
+      <tr mat-header-row *matHeaderRowDef="displayedColumnsGeneral"></tr>
+      <tr mat-row *matRowDef="let row; columns: displayedColumnsGeneral;"></tr>
+    </table>
+  </div>
+
+  <div class="glass-card mat-elevation-z8 p-16">
+    <h2>Reporte por Materia</h2>
+    <table mat-table [dataSource]="reporteMaterias" class="mat-table-transparent">
+      
+      <ng-container matColumnDef="materia">
+        <th mat-header-cell *matHeaderCellDef> Materia </th>
+        <td mat-cell *matCellDef="let element"> <span class="badge info">{{element.materia}}</span> </td>
+      </ng-container>
+
+      <ng-container matColumnDef="aprobados">
+        <th mat-header-cell *matHeaderCellDef> Aprobados </th>
+        <td mat-cell *matCellDef="let element" class="text-success"> {{element.aprobados}} </td>
+      </ng-container>
+
+      <ng-container matColumnDef="reprobados">
+        <th mat-header-cell *matHeaderCellDef> Reprobados </th>
+        <td mat-cell *matCellDef="let element" class="text-danger"> {{element.reprobados}} </td>
+      </ng-container>
+
+      <ng-container matColumnDef="porcA">
+        <th mat-header-cell *matHeaderCellDef> % Aprobación </th>
+        <td mat-cell *matCellDef="let element"> {{element.porcentajeAprobacion | number:'1.0-2'}}% </td>
+      </ng-container>
+
+      <ng-container matColumnDef="porcR">
+        <th mat-header-cell *matHeaderCellDef> % Reprobación </th>
+        <td mat-cell *matCellDef="let element"> {{element.porcentajeReprobacion | number:'1.0-2'}}% </td>
+      </ng-container>
+
+      <tr mat-header-row *matHeaderRowDef="displayedColumnsMaterias"></tr>
+      <tr mat-row *matRowDef="let row; columns: displayedColumnsMaterias;"></tr>
+    </table>
+  </div>
+</div>

@@ -1,0 +1,57 @@
+.header-container {
+  margin-bottom: 24px;
+  h1 {
+    margin: 0;
+    font-weight: 300;
+  }
+}
+
+.reportes-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+}
+
+.p-16 {
+  padding: 16px;
+  h2 {
+    margin-top: 0;
+    margin-bottom: 16px;
+    font-weight: 400;
+    color: #40c4ff;
+  }
+}
+
+::ng-deep .mat-mdc-table {
+  background: transparent !important;
+  width: 100%;
+}
+
+::ng-deep .mat-mdc-header-cell {
+  color: rgba(255, 255, 255, 0.7) !important;
+  font-weight: 500;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1) !important;
+}
+
+::ng-deep .mat-mdc-cell {
+  color: #fff !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05) !important;
+}
+
+.text-success { color: #4caf50; font-weight: bold;}
+.text-danger { color: #f44336; font-weight: bold;}
+
+.progress-bar-container {
+  width: 100%;
+  height: 8px;
+  background: rgba(255,255,255,0.1);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.progress-bar {
+  height: 100%;
+  border-radius: 4px;
+  &.bg-success { background-color: #4caf50; }
+  &.bg-danger { background-color: #f44336; }
+}

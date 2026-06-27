@@ -1,0 +1,58 @@
+<mat-sidenav-container class="sidenav-container">
+  <mat-sidenav #sidenav mode="side" opened class="sidenav brutal-glass">
+    <div class="sidenav-header">
+      <div class="logo-box hover-3d">
+        <mat-icon>school</mat-icon>
+      </div>
+      <h2>EduCore</h2>
+    </div>
+    
+    <mat-nav-list class="brutal-nav">
+      <a mat-list-item routerLink="/dashboard" routerLinkActive="active-link" class="nav-item hover-3d">
+        <mat-icon matListItemIcon>dashboard</mat-icon>
+        <div matListItemTitle>Dashboard</div>
+      </a>
+      <a mat-list-item routerLink="/estudiantes" routerLinkActive="active-link" class="nav-item hover-3d">
+        <mat-icon matListItemIcon>group</mat-icon>
+        <div matListItemTitle>Estudiantes</div>
+      </a>
+      <a mat-list-item routerLink="/materias" routerLinkActive="active-link" class="nav-item hover-3d">
+        <mat-icon matListItemIcon>book</mat-icon>
+        <div matListItemTitle>Materias</div>
+      </a>
+      <a mat-list-item routerLink="/matriculas" routerLinkActive="active-link" class="nav-item hover-3d">
+        <mat-icon matListItemIcon>format_list_bulleted</mat-icon>
+        <div matListItemTitle>Matrículas</div>
+      </a>
+      <a mat-list-item routerLink="/reportes" routerLinkActive="active-link" class="nav-item hover-3d">
+        <mat-icon matListItemIcon>bar_chart</mat-icon>
+        <div matListItemTitle>Analíticas</div>
+      </a>
+    </mat-nav-list>
+    
+    <div class="sidenav-footer">
+      <p>v2.0 Premium</p>
+    </div>
+  </mat-sidenav>
+
+  <mat-sidenav-content class="sidenav-content">
+    <mat-toolbar class="top-toolbar brutal-toolbar">
+      <button mat-icon-button (click)="sidenav.toggle()" class="menu-btn">
+        <mat-icon>menu_open</mat-icon>
+      </button>
+      <div class="search-bar-mock hover-3d">
+        <mat-icon>search</mat-icon>
+        <span>Buscar en el sistema...</span>
+      </div>
+      <span class="spacer"></span>
+      <div class="user-profile hover-3d">
+        <img src="https://ui-avatars.com/api/?name=Admin+User&background=0D8ABC&color=fff" alt="Admin" class="avatar">
+        <span>Admin User</span>
+      </div>
+    </mat-toolbar>
+
+    <div class="main-content">
+      <router-outlet></router-outlet>
+    </div>
+  </mat-sidenav-content>
+</mat-sidenav-container>

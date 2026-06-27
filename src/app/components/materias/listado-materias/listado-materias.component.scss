@@ -1,0 +1,39 @@
+.header-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+  h1 { margin: 0; font-size: 2rem; font-weight: 300; }
+  p { margin: 4px 0 0; color: rgba(255,255,255,0.6); }
+}
+
+.filter-container {
+  width: 100%;
+  margin-bottom: 16px;
+  .filter-field { width: 100%; }
+}
+
+.table-container {
+  padding: 16px;
+}
+
+::ng-deep .mat-mdc-table { background: transparent !important; width: 100%; }
+::ng-deep .mat-mdc-header-cell { color: rgba(255,255,255,0.7) !important; font-weight: 500; border-bottom: 1px solid rgba(255,255,255,0.1) !important; }
+::ng-deep .mat-mdc-cell { color: #fff !important; border-bottom: 1px solid rgba(255,255,255,0.05) !important; }
+
+.element-row {
+  transition: background 0.2s;
+  &:hover { background: rgba(255,255,255,0.05); }
+}
+
+.badge {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 12px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  &.badge-primary { background: rgba(64, 196, 255, 0.2); color: #40c4ff; border: 1px solid #40c4ff; }
+}
+
+.empty-state { padding: 40px; text-align: center; color: rgba(255,255,255,0.5); }
+.neon-btn { box-shadow: 0 0 15px rgba(64, 196, 255, 0.5); transition: all 0.3s; &:hover { box-shadow: 0 0 25px rgba(64, 196, 255, 0.8); transform: translateY(-2px); } }

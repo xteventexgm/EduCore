@@ -1,0 +1,56 @@
+.header-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+  h1 {
+    margin: 0;
+    font-weight: 300;
+  }
+}
+
+.filter-container {
+  width: 100%;
+  margin-bottom: 16px;
+
+  .filter-field {
+    width: 100%;
+  }
+}
+
+.table-container {
+  padding: 16px;
+}
+
+::ng-deep .mat-mdc-table {
+  background: transparent !important;
+  width: 100%;
+}
+
+::ng-deep .mat-mdc-header-cell {
+  color: rgba(255, 255, 255, 0.7) !important;
+  font-weight: 500;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1) !important;
+}
+
+::ng-deep .mat-mdc-cell {
+  color: #fff !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05) !important;
+}
+
+.element-row {
+  transition: background 0.2s;
+  &:hover {
+    background: rgba(255, 255, 255, 0.05);
+  }
+}
+
+.text-muted {
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.empty-state {
+  padding: 40px;
+  text-align: center;
+  color: rgba(255, 255, 255, 0.5);
+}

@@ -1,0 +1,53 @@
+<h2 mat-dialog-title>{{ isEdit ? 'Editar Estudiante' : 'Nuevo Estudiante' }}</h2>
+
+<mat-dialog-content>
+  <form [formGroup]="estudianteForm" class="matricula-form">
+    <mat-form-field appearance="outline">
+      <mat-label>ID Estudiante</mat-label>
+      <input matInput formControlName="idEstudiante" readonly>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Cédula</mat-label>
+      <input matInput formControlName="cedula" maxlength="10">
+      <mat-error *ngIf="estudianteForm.get('cedula')?.hasError('pattern')">Debe tener 10 dígitos numéricos</mat-error>
+    </mat-form-field>
+
+    <div class="row">
+      <mat-form-field appearance="outline" class="half">
+        <mat-label>Nombres</mat-label>
+        <input matInput formControlName="nombres">
+      </mat-form-field>
+      
+      <mat-form-field appearance="outline" class="half">
+        <mat-label>Apellidos</mat-label>
+        <input matInput formControlName="apellidos">
+      </mat-form-field>
+    </div>
+
+    <div class="row">
+      <mat-form-field appearance="outline" class="half">
+        <mat-label>Sexo</mat-label>
+        <mat-select formControlName="sexo">
+          <mat-option value="M">Masculino</mat-option>
+          <mat-option value="F">Femenino</mat-option>
+        </mat-select>
+      </mat-form-field>
+      
+      <mat-form-field appearance="outline" class="half">
+        <mat-label>Fecha de Nacimiento</mat-label>
+        <input matInput [matDatepicker]="picker" formControlName="fechaNacimiento">
+        <mat-hint>MM/DD/YYYY</mat-hint>
+        <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+        <mat-datepicker #picker></mat-datepicker>
+      </mat-form-field>
+    </div>
+  </form>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button mat-button (click)="close()">Cancelar</button>
+  <button mat-raised-button color="primary" [disabled]="estudianteForm.invalid" (click)="save()">
+    Guardar
+  </button>
+</mat-dialog-actions>

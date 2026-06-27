@@ -1,0 +1,125 @@
+.sidenav-container {
+  height: 100vh;
+  background-color: transparent;
+}
+
+.brutal-glass {
+  width: 280px;
+  background: rgba(20, 20, 30, 0.75) !important;
+  backdrop-filter: blur(20px) !important;
+  border-right: 1px solid rgba(255, 255, 255, 0.05);
+  display: flex;
+  flex-direction: column;
+}
+
+.sidenav-header {
+  display: flex;
+  align-items: center;
+  padding: 30px 24px;
+  gap: 15px;
+  
+  .logo-box {
+    width: 45px;
+    height: 45px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #1976d2, #0d47a1);
+    box-shadow: 0 0 15px rgba(25, 118, 210, 0.5);
+    mat-icon { color: white; }
+  }
+  
+  h2 {
+    margin: 0;
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: #fff;
+    letter-spacing: -0.5px;
+  }
+}
+
+.brutal-nav {
+  flex: 1;
+  padding: 0 16px;
+  
+  .nav-item {
+    margin-bottom: 8px;
+    border-radius: 12px;
+    color: rgba(255,255,255,0.7);
+    transition: all 0.3s ease;
+    
+    mat-icon { color: inherit; }
+    
+    &:hover {
+      background: rgba(255, 255, 255, 0.05);
+      color: #fff;
+    }
+  }
+
+  .active-link {
+    background: rgba(255, 255, 255, 0.1) !important;
+    color: #40c4ff !important;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    border-left: none;
+    
+    mat-icon { color: #40c4ff !important; }
+  }
+}
+
+.sidenav-footer {
+  padding: 24px;
+  text-align: center;
+  border-top: 1px solid rgba(255,255,255,0.05);
+  p { margin: 0; color: rgba(255,255,255,0.3); font-size: 0.8rem; }
+}
+
+.brutal-toolbar {
+  background: transparent;
+  box-shadow: none;
+  padding: 0 32px;
+  height: 80px;
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+  
+  .menu-btn { color: white; margin-right: 24px; }
+  .spacer { flex: 1 1 auto; }
+}
+
+.search-bar-mock {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(255,255,255,0.05);
+  padding: 10px 20px;
+  border-radius: 20px;
+  border: 1px solid rgba(255,255,255,0.1);
+  color: rgba(255,255,255,0.5);
+  font-size: 0.9rem;
+  width: 300px;
+}
+
+.user-profile {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: rgba(255,255,255,0.05);
+  padding: 6px 16px 6px 6px;
+  border-radius: 30px;
+  border: 1px solid rgba(255,255,255,0.1);
+  cursor: pointer;
+  
+  .avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+  }
+  span {
+    color: white;
+    font-size: 0.9rem;
+    font-weight: 500;
+  }
+}
+
+.main-content {
+  padding: 32px;
+}

@@ -1,0 +1,78 @@
+<div class="dashboard-header animate-fade-in-up">
+  <div>
+    <h1>Panel Analítico</h1>
+    <p>Resumen global de rendimiento estudiantil</p>
+  </div>
+  <button mat-raised-button color="accent" routerLink="/matriculas" class="neon-btn">
+    <mat-icon>add</mat-icon> Nueva Matrícula
+  </button>
+</div>
+
+<div class="kpi-grid">
+  <!-- Card 1: Total Matrículas -->
+  <div class="kpi-card glass-card hover-3d animate-fade-in-up" style="animation-delay: 0.1s">
+    <div class="kpi-icon blue-glow">
+      <mat-icon>school</mat-icon>
+    </div>
+    <div class="kpi-info">
+      <h3>{{ totalMatriculas }}</h3>
+      <span>Matrículas Activas</span>
+    </div>
+  </div>
+
+  <!-- Card 2: Total Estudiantes -->
+  <div class="kpi-card glass-card hover-3d animate-fade-in-up" style="animation-delay: 0.2s">
+    <div class="kpi-icon purple-glow">
+      <mat-icon>group</mat-icon>
+    </div>
+    <div class="kpi-info">
+      <h3>{{ totalEstudiantes }}</h3>
+      <span>Estudiantes Base</span>
+    </div>
+  </div>
+
+  <!-- Card 3: Tasa de Aprobación -->
+  <div class="kpi-card glass-card hover-3d animate-fade-in-up" style="animation-delay: 0.3s">
+    <div class="kpi-icon green-glow">
+      <mat-icon>check_circle</mat-icon>
+    </div>
+    <div class="kpi-info">
+      <h3>{{ tasaAprobacion | number:'1.0-1' }}%</h3>
+      <span>Éxito Global</span>
+    </div>
+  </div>
+
+  <!-- Card 4: Mejor Materia -->
+  <div class="kpi-card glass-card hover-3d animate-fade-in-up" style="animation-delay: 0.4s">
+    <div class="kpi-icon yellow-glow">
+      <mat-icon>star</mat-icon>
+    </div>
+    <div class="kpi-info">
+      <h3 class="text-truncate" [title]="mejorMateria">{{ mejorMateria || '-' }}</h3>
+      <span>Materia Destacada</span>
+    </div>
+  </div>
+</div>
+
+<div class="dashboard-content animate-fade-in-up" style="animation-delay: 0.5s">
+  <div class="main-chart glass-card hover-3d">
+    <div class="chart-header">
+      <h2>Indicador de Rendimiento</h2>
+    </div>
+    <div class="chart-body">
+      <div class="circular-progress" [style.--progress]="tasaAprobacion + '%'">
+        <div class="inner-circle">
+          <h2>{{ tasaAprobacion | number:'1.0-0' }}%</h2>
+          <span>Aprobación</span>
+        </div>
+      </div>
+      <div class="chart-stats">
+        <p>El objetivo institucional es mantener una tasa de aprobación superior al <strong>75%</strong> en todas las facultades.</p>
+        <div class="status-indicator" [ngClass]="tasaAprobacion >= 75 ? 'status-good' : 'status-warning'">
+          <mat-icon>{{ tasaAprobacion >= 75 ? 'trending_up' : 'warning' }}</mat-icon>
+          <span>{{ tasaAprobacion >= 75 ? 'Rendimiento Óptimo' : 'Requiere Atención' }}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

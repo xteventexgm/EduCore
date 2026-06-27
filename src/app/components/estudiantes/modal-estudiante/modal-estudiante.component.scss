@@ -1,0 +1,11 @@
+.matricula-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 10px;
+}
+.row {
+  display: flex;
+  gap: 16px;
+  .half { flex: 1; }
+}
